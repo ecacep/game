@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffb347" />
+  <title>Buah Gabut</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="game-page">
+  <div class="bg-stickers" aria-hidden="true">
+    <span>🍉</span>
+    <span>😴</span>
+    <span>🍊</span>
+    <span>🥭</span>
+    <span>🫐</span>
+    <span>🍎</span>
+    <span>💤</span>
+    <span>🍋</span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div>
+        <div class="eyebrow">Mobile Merge Game</div>
+        <h1>Buah Gabut</h1>
+        <p class="subtitle">Gabungkan buah, naik level, jangan sampai tumpukan melewati garis merah.</p>
+      </div>
+      <a class="score-link" href="scores.html">🏆 Hall of Score</a>
+    </header>
+
+    <section class="player-card glass">
+      <label for="playerName">Nama pemain</label>
+      <div class="player-row">
+        <input id="playerName" type="text" maxlength="24" placeholder="Masukkan nama kamu" />
+        <button id="saveNameBtn" class="accent-btn" type="button">Simpan Nama</button>
+      </div>
+      <p class="muted">Nama tersimpan otomatis di HP ini dan dipakai saat menyimpan skor.</p>
+    </section>
+
+    <section class="hud-row">
+      <div class="glass stat-card">
+        <span>Skor</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+      <div class="glass stat-card">
+        <span>Best</span>
+        <strong id="bestValue">0</strong>
+      </div>
+      <div class="glass stat-card next-card">
+        <span>Buah berikutnya</span>
+        <div id="nextFruit" class="next-fruit">🫐</div>
+      </div>
+      <div class="glass stat-card">
+        <span>Pool Saat Ini</span>
+        <strong id="poolValue">3</strong>
+      </div>
+    </section>
+
+    <section class="game-frame glass strong-frame">
+      <div class="frame-title">
+        <span>🍓 Arena Gabut</span>
+        <span class="muted">Sentuh lane atau geser slider</span>
+      </div>
+
+      <section class="game-section">
+        <div class="drop-lane">
+          <div class="lane-decor left">😴</div>
+          <div class="lane-decor right">🍍</div>
+          <div id="dangerLine" class="danger-line"></div>
+          <div id="dangerTimer" class="danger-timer hidden">1.2</div>
+          <div id="dropper" class="dropper">🫐</div>
+          <div id="board" class="board" aria-label="Papan permainan"></div>
+        </div>
+
+        <div class="controls glass">
+          <input id="aimSlider" type="range" min="24" max="336" value="180" />
+          <div class="control-buttons">
+            <button id="dropBtn" class="accent-btn" type="button">Jatuhkan</button>
+            <button id="restartBtn" class="ghost-btn" type="button">Main Lagi</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="fruit-guide glass">
+      <div class="guide-header">
+        <div class="guide-title">Level Buah</div>
+        <div class="muted small">Pool buah akan terbuka semakin tinggi progres permainan.</div>
+      </div>
+      <div id="fruitGuide" class="guide-grid"></div>
+    </section>
+  </div>
+
+  <div id="gameOverModal" class="modal hidden">
+    <div class="modal-card glass strong-glass">
+      <div class="eyebrow">Game Over</div>
+      <h2>Buah Gabut Selesai</h2>
+      <p id="finalScoreText">Skor kamu: 0</p>
+      <div class="modal-actions">
+        <button id="submitScoreBtn" class="accent-btn" type="button">Simpan Skor</button>
+        <button id="playAgainBtn" class="ghost-btn" type="button">Main Lagi</button>
+      </div>
+      <p id="saveStatus" class="muted small">Skor lokal selalu disimpan. Jika Firebase aktif, skor online juga dikirim.</p>
+    </div>
+  </div>
+
+  <script src="firebase-init.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      query,
+      orderBy,
+      limit,
+      getDocs,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const cfg = window.FIREBASE_CONFIG;
+    if (cfg && cfg.apiKey && !cfg.apiKey.startsWith("ISI_") && !cfg.apiKey.includes("KAMU")) {
+      const app = initializeApp(cfg);
+      const db = getFirestore(app);
+
+      window.firebaseDb = db;
+      window.firebaseFns = {
+        collection,
+        addDoc,
+        query,
+        orderBy,
+        limit,
+        getDocs,
+        serverTimestamp
+      };
+    } else {
+      console.log("Firebase belum diisi atau masih placeholder.");
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

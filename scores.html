@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Hall of Score - Buah Gabut</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="score-page">
+  <div class="bg-stickers" aria-hidden="true">
+    <span>🏆</span>
+    <span>🍎</span>
+    <span>🥇</span>
+    <span>😴</span>
+    <span>🥈</span>
+    <span>🍊</span>
+    <span>🥉</span>
+    <span>🫐</span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div>
+        <div class="eyebrow">Leaderboard</div>
+        <h1>Hall of Score</h1>
+        <p class="subtitle">Hanya menampilkan skor online.</p>
+      </div>
+      <a class="score-link" href="index.html">🎮 Kembali Main</a>
+    </header>
+
+    <section class="glass player-card">
+      <p id="scoreInfo" class="muted">Mengambil leaderboard online...</p>
+    </section>
+
+    <section id="scoreList" class="score-list"></section>
+  </div>
+
+  <script src="firebase-init.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      limit,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const cfg = window.FIREBASE_CONFIG;
+    if (cfg && cfg.apiKey && !cfg.apiKey.startsWith("ISI_") && !cfg.apiKey.includes("KAMU")) {
+      const app = initializeApp(cfg);
+      const db = getFirestore(app);
+
+      window.firebaseDb = db;
+      window.firebaseFns = {
+        collection,
+        query,
+        orderBy,
+        limit,
+        getDocs
+      };
+    }
+  </script>
+  <script src="scores.js"></script>
+</body>
+</html>
